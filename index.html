@@ -269,14 +269,15 @@ const ping=(m,t,g,l)=>[[1,g],[3,g*.18]].forEach(([k,v])=>{const o=ac.createOscil
 function bell(v){clearInterval(timer);if(!v){ac?.suspend();return}
  try{ac??=new (self.AudioContext||self.webkitAudioContext)();ac.resume();at=Math.max(at,ac.currentTime+.1);timer=setInterval(()=>{while(at<ac.currentTime+.5){const m=mel[step%48];if(m)ping(m,at,.11,1.7);if(step%2===0)ping(bass[Math.floor(step%48/12)*3+(step/2)%3],at,.05,1.5);at+=.27;step++}},120)}catch(e){}}
 const SONG='LlI1IkgP6BQ',PARTS=[[54,97],[163,188],[238,277]];let yt=null,ok=false,part=0,wd;
+const ids=['xlj2_qX2vo8','4NtZjdK0XFc','0Rq_sQpK2T0'];if(location.hash==='#debug')ids.push('0wNmT99M1Iw','M7lc1UVf-VE');
 const dbg=t=>{if(location.hash==='#debug')document.title+=' '+t};
 const mark=v=>{on=v;$('mus').textContent=v?'গান থামাও':'গান চালাও';$('mus').setAttribute('aria-pressed',v)};
 function music(v){mark(v);clearTimeout(wd);if(!v){bell(false);if(ok)yt.pauseVideo();return}if(ok)yt.playVideo();
  wd=setTimeout(()=>{if(on&&!(ok&&yt.getPlayerState()===1))bell(true)},ok||yt!==false?4500:0)}
 if(!window.claude?.use){window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('ytp',{videoId:SONG,playerVars:{start:PARTS[0][0],playsinline:1,controls:0,rel:0,disablekb:1,fs:0,iv_load_policy:3},events:{
   onReady:()=>{dbg('ready');ok=true;$('yt').classList.add('on');yt.playVideo()},
-  onStateChange:e=>{dbg('s'+e.data+'@'+Math.round(yt.getCurrentTime()));if(e.data===1){clearTimeout(wd);bell(false);$('yt').classList.add('on');if(!on)mark(true)}if(e.data===0){part=0;yt.seekTo(PARTS[0][0],true);yt.playVideo()}},
-  onError:e=>{dbg('err'+e.data);ok=false;yt=false;$('yt').hidden=true;if(on)bell(true)}}})};
+  onStateChange:e=>{dbg('s'+e.data+'@'+Math.round(yt.getCurrentTime())+'/'+Math.round(yt.getDuration()));if(e.data===1){clearTimeout(wd);bell(false);$('yt').classList.add('on');if(!on)mark(true)}if(e.data===0){part=0;yt.seekTo(PARTS[0][0],true);yt.playVideo()}},
+  onError:e=>{dbg('err'+e.data);const nx=ids.shift();if(nx){dbg(nx);yt.loadVideoById({videoId:nx,startSeconds:PARTS[0][0]});return}ok=false;yt=false;$('yt').hidden=true;if(on)bell(true)}}})};
  const j=document.createElement('script');j.src='https://www.youtube.com/iframe_api';j.onerror=()=>{dbg('noapi');yt=false};document.head.append(j);
  setInterval(()=>{if(!ok||yt.getPlayerState()!==1)return;const t=yt.getCurrentTime(),[a,b]=PARTS[part];if(t>=b-.15||t<a-3){if(t>=b-.15)part=(part+1)%PARTS.length;yt.seekTo(PARTS[part][0],true)}else yt.setVolume(Math.round(100*Math.max(.15,Math.min(1,(t-a)/.8+.3,(b-t)/1.5))))},200);
  const first=()=>{if(!on)music(true);document.removeEventListener('pointerup',first)};document.addEventListener('pointerup',first)}
