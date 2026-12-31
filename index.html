@@ -45,8 +45,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #next{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);background:#fff;color:#2b6d99;border-radius:99px;padding:8px 28px;font-weight:600;font-size:19px;box-shadow:0 8px 24px #3d7ca33d;white-space:nowrap;transition:opacity .5s}
 #next.off{opacity:0;pointer-events:none}
 .top{position:absolute;top:12px;background:#ffffffd9;border-radius:99px;padding:6px 16px;font-size:16px;color:#2b6d99}
-#yt{position:absolute;left:8px;top:6px;width:107px;height:60px;border-radius:10px;overflow:hidden;box-shadow:0 4px 14px #2f638555;opacity:0;transition:opacity .6s}#yt.on{opacity:1}#yt iframe{width:100%;height:100%;border:0;display:block}
-#mus{right:12px}#edit{left:126px}
+#mus{right:12px}#edit{left:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 #env{justify-content:center;gap:26px}
@@ -161,8 +160,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 <section class="sc" id="let"><div id="pap" tabindex="0"><h2>Happy New Year! Raisu (Wifey)</h2><div id="txt"></div><div id="sig">From your Hubby 💞💋😘</div></div></section>
 <section class="sc" id="fin"><h1 class="u">Happy New Year</h1><div class="nm u2">রাইসু</div><p class="sub u2">২০২৭ এর প্রতিটা দিন তোমার মতো সুন্দর হোক।</p></section>
 <button id="next" class="off"></button>
-<div id="yt"><div id="ytp"></div></div>
-<button id="mus" class="top" aria-pressed="false">গান চালাও</button>
+<button id="mus" class="top" aria-pressed="false">সুর চালাও</button>
 <button id="edit" class="top" hidden>সাজাও</button>
 <div id="ed" hidden role="dialog" aria-label="উপহারটা সাজাও"><div>
 <div class="row"><h2 style="margin:0;flex:1">উপহারটা সাজাও</h2><span id="sh"></span><button class="sec" id="prev">প্রিভিউ</button></div>
@@ -268,21 +266,13 @@ const mel=[76,0,79,84,0,83,79,0,76,74,0,0,72,0,76,81,0,79,76,0,72,74,0,0,69,0,72
 const ping=(m,t,g,l)=>[[1,g],[3,g*.18]].forEach(([k,v])=>{const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=440*2**((m-69)/12)*k;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v,t+.008);a.gain.exponentialRampToValueAtTime(.0004,t+l);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+l)});
 function bell(v){clearInterval(timer);if(!v){ac?.suspend();return}
  try{ac??=new (self.AudioContext||self.webkitAudioContext)();ac.resume();at=Math.max(at,ac.currentTime+.1);timer=setInterval(()=>{while(at<ac.currentTime+.5){const m=mel[step%48];if(m)ping(m,at,.11,1.7);if(step%2===0)ping(bass[Math.floor(step%48/12)*3+(step/2)%3],at,.05,1.5);at+=.27;step++}},120)}catch(e){}}
-const SONG='LlI1IkgP6BQ',PARTS=[[54,97],[163,188],[238,277]];let yt=null,ok=false,part=0,wd;
-const ids=['xlj2_qX2vo8'];
-const dbg=t=>{if(location.hash==='#debug')document.title+=' '+t};
-const mark=v=>{on=v;$('mus').textContent=v?'গান থামাও':'গান চালাও';$('mus').setAttribute('aria-pressed',v)};
-function music(v){mark(v);clearTimeout(wd);if(!v){bell(false);if(ok)yt.pauseVideo();return}if(ok)yt.playVideo();
- wd=setTimeout(()=>{if(on&&!(ok&&yt.getPlayerState()===1))bell(true)},ok||yt!==false?4500:0)}
-if(!window.claude?.use){window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('ytp',{videoId:SONG,playerVars:{start:PARTS[0][0],playsinline:1,controls:0,rel:0,disablekb:1,fs:0,iv_load_policy:3},events:{
-  onReady:()=>{dbg('ready');ok=true;$('yt').classList.add('on');yt.playVideo()},
-  onStateChange:e=>{dbg('s'+e.data+'@'+Math.round(yt.getCurrentTime())+'/'+Math.round(yt.getDuration()));if(e.data===1){clearTimeout(wd);bell(false);$('yt').classList.add('on');if(!on)mark(true)}if(e.data===0){part=0;yt.seekTo(PARTS[0][0],true);yt.playVideo()}},
-  onError:e=>{dbg('err'+e.data);const nx=ids.shift();if(nx){dbg(nx);yt.loadVideoById({videoId:nx,startSeconds:PARTS[0][0]});return}ok=false;yt=false;$('yt').hidden=true;if(on)bell(true)}}})};
- const j=document.createElement('script');j.src='https://www.youtube.com/iframe_api';j.onerror=()=>{dbg('noapi');yt=false};document.head.append(j);
- setInterval(()=>{if(!ok||yt.getPlayerState()!==1)return;const t=yt.getCurrentTime(),[a,b]=PARTS[part];if(t>=b-.15||t<a-3){if(t>=b-.15)part=(part+1)%PARTS.length;yt.seekTo(PARTS[part][0],true)}else yt.setVolume(Math.round(100*Math.max(.15,Math.min(1,(t-a)/.8+.3,(b-t)/1.5))))},200);
- const first=()=>{if(!on)music(true);document.removeEventListener('pointerup',first)};document.addEventListener('pointerup',first)}
-$('mus').onpointerup=e=>e.stopPropagation();$('mus').onclick=()=>music(!on);mark(false);
-document.addEventListener('visibilitychange',()=>{if(!on)return;if(ok){document.hidden?yt.pauseVideo():yt.playVideo()}else if(ac)document.hidden?ac.suspend():ac.resume()});
+const tune=new Audio('music.mp3');tune.loop=true;tune.preload='auto';let bad=!!window.claude?.use;tune.onerror=()=>{bad=true;if(on)bell(true)};
+const mark=v=>{on=v;$('mus').textContent=v?'সুর থামাও':'সুর চালাও';$('mus').setAttribute('aria-pressed',v)};
+function music(v,top){mark(v);if(!v){bell(false);tune.pause();return}if(bad){bell(true);return}if(top)tune.currentTime=0;tune.play().catch(e=>{if(e.name==='NotAllowedError')mark(false)})}
+if(!bad)tune.play().then(()=>mark(true)).catch(()=>{});
+const first=()=>{if(!on)music(true);document.removeEventListener('click',first)};document.addEventListener('click',first);
+$('mus').onclick=e=>{e.stopPropagation();document.removeEventListener('click',first);music(!on)};mark(false);
+document.addEventListener('visibilitychange',()=>{if(!on)return;if(!bad){document.hidden?tune.pause():tune.play().catch(()=>{})}else if(ac)document.hidden?ac.suspend():ac.resume()});
 
 /* ---- scenes ---- */
 const order=['env','night','gar','him','boq','pho','let','fin'];
@@ -295,7 +285,7 @@ function go(k){tm.forEach(clearTimeout);tm=[];clearTimeout(nt);sc=k;app.dataset.
  if(k==='env'||k==='night')delete app.dataset.g;else app.dataset.g=1;
  if(lab[k]){const nx=order.slice(order.indexOf(k)+1).find(has);$('next').textContent=k==='boq'?(nx==='pho'?'আমাদের ছবি দেখো':nx==='let'?'চিঠিটা পড়ো':'শেষ পাতা'):k==='pho'&&nx!=='let'?'শেষ পাতা':lab[k]}
  if(k==='env'){$('eb').classList.remove('open');$('yr').classList.remove('go')}
- delete app.dataset.p;if(k==='night'){app.dataset.p='n';later(()=>{for(let i=0;i<4;i++)burst(innerWidth*(.15+i*.23),innerHeight*(.14+i%2*.1))},3600);later(()=>{app.dataset.p='m';$('yr').classList.add('go')},4400);nextOn(8200)}
+ delete app.dataset.p;if(k==='night'){app.dataset.p='n';later(()=>{for(let i=0;i<4;i++)burst(innerWidth*(.15+i*.23),innerHeight*(.14+i%2*.1))},4600);later(()=>{app.dataset.p='m';$('yr').classList.add('go')},5650);nextOn(9200)}
  if(k==='gar')nextOn(4200);
  if(k==='him'){later(()=>{$('man').classList.add('k');burst(innerWidth*.6,innerHeight*.5,18,true)},calm?0:3600);nextOn(calm?300:5200)}
  if(k==='boq'){seen.clear();$('say').replaceChildren();document.querySelectorAll('.fb').forEach(e=>e.classList.remove('done'));nextOn(14000)}
@@ -303,7 +293,7 @@ function go(k){tm.forEach(clearTimeout);tm=[];clearTimeout(nt);sc=k;app.dataset.
  if(k==='let'){letter();nextOn(2500)}
  if(k==='fin')nextOn(5000)}
 $('next').onclick=()=>{const i=order.indexOf(sc);go(sc==='fin'?'env':order.slice(i+1).find(has))};
-$('eb').onclick=()=>{if($('eb').classList.contains('open'))return;$('eb').classList.add('open');music(true);burst(innerWidth/2,innerHeight*.55,26,true);later(()=>go('night'),calm?200:2300)};
+$('eb').onclick=()=>{if($('eb').classList.contains('open'))return;$('eb').classList.add('open');music(true,true);burst(innerWidth/2,innerHeight*.55,26,true);later(()=>go('night'),calm?200:2300)};
 
 const TH=new WeakMap();let tq=Promise.resolve();
 const thumb=d=>{if(!TH.has(d))TH.set(d,tq=tq.then(()=>new Promise(ok=>{const m=new Image();m.onload=()=>{const c=document.createElement('canvas'),z=Math.min(m.naturalWidth,m.naturalHeight);c.width=c.height=220;c.getContext('2d').drawImage(m,(m.naturalWidth-z)/2,(m.naturalHeight-z)*.3,z,z,0,0,220,220);c.toBlob(x=>ok(x?URL.createObjectURL(x):d.src),'image/jpeg',.82)};m.onerror=()=>ok(d.src);m.src=d.src})));return TH.get(d)};
