@@ -269,7 +269,7 @@ const ping=(m,t,g,l)=>[[1,g],[3,g*.18]].forEach(([k,v])=>{const o=ac.createOscil
 function bell(v){clearInterval(timer);if(!v){ac?.suspend();return}
  try{ac??=new (self.AudioContext||self.webkitAudioContext)();ac.resume();at=Math.max(at,ac.currentTime+.1);timer=setInterval(()=>{while(at<ac.currentTime+.5){const m=mel[step%48];if(m)ping(m,at,.11,1.7);if(step%2===0)ping(bass[Math.floor(step%48/12)*3+(step/2)%3],at,.05,1.5);at+=.27;step++}},120)}catch(e){}}
 const SONG='LlI1IkgP6BQ',PARTS=[[54,97],[163,188],[238,277]];let yt=null,ok=false,part=0,wd;
-const ids=['xlj2_qX2vo8','4NtZjdK0XFc','0Rq_sQpK2T0'];if(location.hash==='#debug')ids.push('0wNmT99M1Iw','M7lc1UVf-VE');
+const ids=['xlj2_qX2vo8'];
 const dbg=t=>{if(location.hash==='#debug')document.title+=' '+t};
 const mark=v=>{on=v;$('mus').textContent=v?'গান থামাও':'গান চালাও';$('mus').setAttribute('aria-pressed',v)};
 function music(v){mark(v);clearTimeout(wd);if(!v){bell(false);if(ok)yt.pauseVideo();return}if(ok)yt.playVideo();
