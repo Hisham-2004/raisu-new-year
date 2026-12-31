@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta data-k name="viewport" content="width=device-width,initial-scale=1">
+<meta data-k name="robots" content="noindex,nofollow">
+<title data-k>রাইসুর নতুন বছর</title>
+<meta data-k name="claude:search" content="An interactive New Year greeting in Bangla, opened like a love letter. Tap through an envelope, a dusk sky with fireworks, a blooming garden, a cartoon man giving a bouquet, a photo show and a letter. Light blue with pink, peach and lavender flowers. Its owner can pick the photos and write the letter inside the page. Also a digital card or e-card.">
+<link data-k rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atma:wght@400;500;600&family=Galada&display=swap">
+<style data-k>
+:root{--sky:#cdeafa;--blue:#8ccbef;--ink:#2c5475;--rose:#e0668c;--paper:#fffdf8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{color-scheme:light;background:var(--sky);color:var(--ink);font:500 18px/1.6 Atma,"Noto Sans Bengali",sans-serif;overflow:hidden}
+h1,h2{font:400 clamp(34px,9vw,58px)/1.25 Galada,Atma,"Noto Sans Bengali",cursive;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
+button:focus-visible,textarea:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--rose);outline-offset:2px}
+[hidden]{display:none!important}
+#app,.fill{position:absolute;inset:0;overflow:hidden}
+.bg{transition:opacity 2.2s}
+#day{background:linear-gradient(#a9dcf6,#d8f0fb 48%,#fde6e4 78%,#fff3d9)}
+#dusk{background:linear-gradient(#7f9fd6,#a9b0e4 38%,#dcbfe8 66%,#ffd3d3);opacity:0}
+[data-s=night] #dusk{opacity:1}
+#sun{position:absolute;left:50%;top:44%;width:min(120vw,760px);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(#fff9e6 0,#fff4d2aa 28%,#fff0 66%);transition:opacity 2s;opacity:0}
+[data-g] #sun{opacity:1}[data-s=night] #sun{opacity:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gar{position:absolute;left:0;bottom:0;width:100%;pointer-events:none;overflow:visible;transform:translateY(105%);transition:transform 1.4s cubic-bezier(.2,.8,.3,1)}
+#gb{height:42%}#gf{height:19%}
+[data-g] .gar{transform:none}[data-s=night] .gar{transform:translateY(105%)}
+.sway{animation:sway 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.head{transform-box:fill-box;transform-origin:50% 50%}
+[data-g] .head{animation:bloom 1.1s cubic-bezier(.2,1.5,.4,1) backwards}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@keyframes bloom{from{transform:scale(0) rotate(-70deg)}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:max(64px,9vh) 22px 96px;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
+.sc.on{opacity:1;visibility:visible}
+.on .u{animation:up 1s .3s backwards}.on .u2{animation:up 1s 1s backwards}
+.sub{font-size:clamp(18px,4.8vw,23px);max-width:30ch;margin-top:8px}
+#night{color:#fff;justify-content:center;text-shadow:0 2px 14px #46508a88}
+#next{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);background:#fff;color:#2b6d99;border-radius:99px;padding:8px 28px;font-weight:600;font-size:19px;box-shadow:0 8px 24px #3d7ca33d;white-space:nowrap;transition:opacity .5s}
+#next.off{opacity:0;pointer-events:none}
+.top{position:absolute;top:12px;background:#ffffffd9;border-radius:99px;padding:6px 16px;font-size:16px;color:#2b6d99}
+#mus{right:12px}#edit{left:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#env{justify-content:center;gap:26px}
+#eb{position:relative;width:min(84vw,400px);aspect-ratio:1.45;padding:0;filter:drop-shadow(0 18px 22px #4a92bd55)}
+#eb svg{width:100%;height:100%;overflow:visible;display:block}
+#flap{transform-origin:200px 8px;transition:transform .8s}
+#seal{transform-box:fill-box;transform-origin:center;transition:transform .5s,opacity .5s;animation:beat 1.6s infinite}
+@keyframes beat{50%{transform:scale(1.09)}}
+#eb.open #flap{transform:scaleY(-.85)}#eb.open #seal{animation:none;transform:scale(2.4);opacity:0}
+#card{transition:transform 1s .5s}#eb.open #card{transform:translateY(-92px)}
+
+#yr{font:400 clamp(84px,27vw,190px)/1.15 Galada,Atma,cursive;display:flex;justify-content:center}
+#yr span{position:relative;display:inline-block}
+#yr b{font-weight:400;transition:opacity 1.6s,transform 1.6s}
+#yr .n{position:absolute;left:0;top:0;opacity:0;transform:translateY(-.5em) scale(1.3)}
+#yr.go .o{opacity:0;transform:translateY(.6em) scale(.7)}#yr.go .n{opacity:1;transform:none}#yr b{display:inline-block}
+
+#man{position:absolute;left:50%;bottom:9%;height:min(60%,540px);aspect-ratio:320/440;transform:translateX(-50%);opacity:0;visibility:hidden}
+#man svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:opacity .45s}
+[data-s=him] #man{opacity:1;visibility:visible;animation:walk 3.6s linear backwards}
+@keyframes walk{from{transform:translateX(calc(-50% - 75vw))}}
+#kneel{opacity:0}#man.k #kneel{opacity:1}#man.k #stand{opacity:0}
+.leg{transform-box:view-box;transform-origin:150px 300px;animation:leg .6s ease-in-out infinite alternate}
+.leg.b{animation-direction:alternate-reverse}
+@keyframes leg{from{transform:rotate(-15deg)}to{transform:rotate(15deg)}}
+.bob{animation:bob .3s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-5px)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+#give{transform-box:fill-box;transform-origin:20% 90%;animation:give 2.2s ease-in-out infinite alternate}
+@keyframes give{to{transform:rotate(5deg) scale(1.04)}}
+
+#boq{padding-bottom:80px}
+#bs{flex:1;width:min(100%,460px);min-height:0;overflow:visible}
+.fb{cursor:pointer;outline:none}.fb>g{transform-box:fill-box;transform-origin:center;transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+.fb>g.w{animation:beat 2s infinite}.fb.done>g{animation:none;transform:scale(1.13)}
+.fb:focus-visible circle{stroke:var(--rose);stroke-width:3}
+#say{min-height:92px;display:grid;place-items:center;margin-top:8px}
+#say p{background:#fff;border-radius:22px;padding:12px 22px;max-width:min(86vw,440px);font-size:20px;box-shadow:0 8px 24px #3d7ca32e;animation:up .6s}
+
+#pho{padding-bottom:88px}
+#st{position:relative;flex:1;width:100%;min-height:0;margin-top:8px;perspective:1100px}
+.ph{position:absolute;left:50%;top:50%;background:#fff;padding:10px 10px 12px;border-radius:4px;box-shadow:0 12px 30px #2f63855c;translate:-50% -50%;rotate:var(--r);max-width:86vw;transition:opacity 1s,scale 1.2s}
+.ph.old{scale:.9}.ph.gone{opacity:0}
+.fr{overflow:hidden;border-radius:2px}
+.ph img{display:block;max-width:min(78vw,620px);max-height:min(52vh,600px);width:auto;height:auto;animation:ken 6s ease-out both}
+.ph p{padding-top:8px;font-size:18px;line-height:1.35;max-width:min(76vw,600px)}
+@keyframes ken{from{transform:scale(1.14)}}
+.a0{animation:a0 1.3s cubic-bezier(.2,.9,.3,1)}@keyframes a0{from{clip-path:circle(0 at 50% 50%);transform:scale(.7)}to{clip-path:circle(80% at 50% 50%)}}
+.a1{animation:a1 1.1s cubic-bezier(.2,1.1,.4,1)}@keyframes a1{from{transform:translate(90vw,-30vh) rotate(50deg)}}
+.a2{animation:a2 1.3s cubic-bezier(.2,.9,.3,1)}@keyframes a2{from{transform:rotateY(-110deg);opacity:0}}
+.a3{animation:a3 1.2s cubic-bezier(.2,1.2,.4,1)}@keyframes a3{from{transform:translateY(80vh) rotate(-22deg)}}
+.a4{animation:a4 1.2s ease-out}@keyframes a4{from{transform:scale(1.7);opacity:0}}
+.a5{animation:a5 1.2s cubic-bezier(.2,1.1,.4,1)}@keyframes a5{from{transform:translate(-90vw,20vh) rotate(-50deg)}}
+
+.rw{position:absolute;left:0;display:flex;gap:8px;will-change:transform}
+.rw img{flex:none;border-radius:10px;border:3px solid #fff;box-shadow:0 5px 14px #2f638540;object-fit:cover}
+#hrt{position:absolute;inset:0;cursor:pointer}#hrt.b{animation:beat 2.4s ease-in-out infinite}
+#hrt img{position:absolute;object-fit:cover;border-radius:18%;border:1px solid #fff}
+#lb{position:absolute;inset:0;background:#d9f0fcf2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
+#lb img{max-width:92vw;max-height:66vh;border:8px solid #fff;border-radius:6px;box-shadow:0 14px 36px #2f638555}
+#lb p{text-align:center}#lb .row{justify-content:center}#lb input{width:100%;max-width:440px;font:500 18px/1.6 Atma,"Noto Sans Bengali",sans-serif;color:var(--ink);background:#fff;border:2px solid #bfe2f5;border-radius:14px;padding:10px 14px}
+#pl{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))!important}
+#pl button{position:relative;padding:0;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#cfeafa}#pl img{width:100%;height:100%;object-fit:cover;display:block}
+#pl .s::after{content:"বড়";position:absolute;right:4px;bottom:4px;background:#e0668c;color:#fff;border-radius:99px;font-size:13px;line-height:1.5;padding:0 8px}
+
+#let{padding-bottom:88px;justify-content:center}
+#pap{width:min(100%,560px);max-height:100%;overflow-y:auto;text-align:start;padding:30px 26px;border-radius:6px;background:var(--paper);box-shadow:0 16px 40px #2f638547;border:8px solid #fff;outline:2px solid #bfe2f5;outline-offset:-14px}
+#pap h2{font-size:34px;color:#3b8fc2;margin-bottom:8px}
+#txt{white-space:pre-wrap;font-size:20px;line-height:1.85;overflow-wrap:anywhere}
+#txt span{animation:up .7s backwards}
+#sig{font:400 27px/1.4 Galada,Atma,cursive;color:var(--rose);text-align:end;margin-top:14px}
+
+#fin h1{font-size:clamp(46px,13vw,92px);color:#2f7fb1}
+#fin .nm{font:400 clamp(54px,17vw,120px)/1.3 Galada,Atma,cursive;color:var(--rose)}
+
+#ed{position:absolute;inset:0;background:#eef8fd;overflow-y:auto;text-align:start}
+#ed>div:first-child{max-width:680px;margin:auto;padding:16px 18px 120px;display:grid;gap:14px}
+#ed h2{font-size:30px;margin-top:14px}
+#ed small{font-size:16px;color:#466c88}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pri{background:#2b7db0;color:#fff;border-radius:99px;padding:8px 26px;font-weight:600}
+.sec{background:#fff;border-radius:99px;padding:8px 20px;box-shadow:inset 0 0 0 2px #a5d5ee}
+.pick{display:block;text-align:center;background:#fff;border:2px dashed #7cbfe4;border-radius:18px;padding:22px;cursor:pointer;font-weight:600;color:#2b7db0}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+#ed textarea,#ed input[type=text]{width:100%;font:500 18px/1.6 Atma,"Noto Sans Bengali",sans-serif;color:var(--ink);background:#fff;border:2px solid #bfe2f5;border-radius:14px;padding:10px 14px}
+#ed textarea{min-height:240px;resize:vertical}
+#pl{display:grid;gap:10px}
+.pi{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;background:#fff;border-radius:16px;padding:10px}
+.pi img{width:84px;height:104px;object-fit:cover;border-radius:10px}
+.pi .row{gap:4px;margin-top:4px}.pi button{padding:4px 10px;font-size:16px;color:#2b7db0}.pi button:last-child{color:#b83a63}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:10px 18px 14px;box-shadow:0 -6px 20px #3d7ca322;text-align:center}
+#bar .row{justify-content:center}#msg{font-size:16px;min-height:1.6em}
+</style></head><body>
+<div id="app" data-s="env">
+<div id="day" class="fill bg"></div><div id="dusk" class="fill bg"></div><div id="sun"></div>
+<svg id="gb" class="gar" aria-hidden="true"></svg>
+<div id="man" aria-hidden="true"></div>
+<svg id="gf" class="gar" aria-hidden="true"></svg>
+<canvas id="cv"></canvas>
+<section class="sc on" id="env"><h1 class="u">রাইসুর জন্য</h1>
+<button id="eb" aria-label="খামটা খোলো"><svg viewBox="0 0 400 276"><rect y="6" width="400" height="270" rx="14" fill="#7dc0e6"/>
+<g id="card"><rect x="26" y="22" width="348" height="230" rx="8" fill="#fffdf8"/><g id="ecf"></g></g>
+<path d="M0 12 L190 156 Q200 163 210 156 L400 12 V262 a14 14 0 0 1-14 14 H14 a14 14 0 0 1-14-14Z" fill="#a8d9f3"/><path d="M4 272 L176 146 M396 272 L224 146" stroke="#86c6e9" stroke-width="3"/>
+<path id="flap" d="M6 12 Q8 6 16 6 H384 Q392 6 394 12 L212 166 Q200 176 188 166Z" fill="#c4e7f8" stroke="#9bd1ee" stroke-width="2"/>
+<g id="seal"><circle cx="200" cy="158" r="35" fill="#e0668c"/><circle cx="200" cy="158" r="27" fill="#ee86a5"/><path d="M200 175 C168 155 182 137 200 150 C218 137 232 155 200 175Z" fill="#fff"/></g></svg></button>
+<p class="sub" id="hint">একটু দাঁড়াও, ফুলগুলো গুছিয়ে নিচ্ছি...</p></section>
+<section class="sc" id="night"><p class="sub u">একটা বছর শেষ হলো</p><div id="yr" aria-label="২০২৭"><span>২০২</span><span><b class="o">৬</b><b class="n">৭</b></span></div><p class="sub u2">আরেকটা শুরু হোক তোমাকে নিয়ে</p></section>
+<section class="sc" id="gar"><h1 class="u">ভোর হলো, রাইসু</h1><p class="sub u2">এই বাগানের সব ফুল আজ তোমার জন্য ফুটেছে।</p></section>
+<section class="sc" id="him"><h2 class="u">দেখো, কে এসেছে</h2></section>
+<section class="sc" id="boq"><h2>প্রতিটা ফুল ছুঁয়ে দেখো</h2><div id="say" aria-live="polite"></div><svg id="bs" viewBox="0 0 400 470"></svg></section>
+<section class="sc" id="pho"><h2 id="pht">আমাদের মুহূর্তগুলো</h2><div id="st"></div></section>
+<section class="sc" id="let"><div id="pap" tabindex="0"><h2>Happy New Year! Raisu (Wifey)</h2><div id="txt"></div><div id="sig">From your Hubby 💞💋😘</div></div></section>
+<section class="sc" id="fin"><h1 class="u">Happy New Year</h1><div class="nm u2">রাইসু</div><p class="sub u2">২০২৭ এর প্রতিটা দিন তোমার মতো সুন্দর হোক।</p></section>
+<button id="next" class="off"></button>
+<button id="mus" class="top" aria-pressed="false">সুর চালাও</button>
+<button id="edit" class="top" hidden>সাজাও</button>
+<div id="ed" hidden role="dialog" aria-label="উপহারটা সাজাও"><div>
+<div class="row"><h2 style="margin:0;flex:1">উপহারটা সাজাও</h2><span id="sh"></span><button class="sec" id="prev">প্রিভিউ</button></div>
+<small>এই অংশটা শুধু তুমি দেখছ, রাইসু দেখতে পাবে না।</small>
+<h2>আমাদের ছবি</h2>
+<label class="pick">জিপ ফাইল বাছো<input type="file" id="zip" accept=".zip,application/zip,application/x-zip-compressed"></label>
+<label class="pick">অথবা গ্যালারি থেকে ছবি বাছো<input type="file" id="file" accept="image/*" multiple></label>
+<small>সর্বোচ্চ ১২০টা। ছবিতে চাপ দিয়ে ক্যাপশন দাও, বাদ দাও, বা "বড় করে দেখাও" বেছে নাও (১০টা পর্যন্ত)। না বাছলে নিজে থেকেই ১০টা বড় হয়ে আসবে।</small>
+<div id="pl"></div>
+<h2>তোমার চিঠি</h2>
+<small>"Happy New Year! Raisu (Wifey)" আর শেষে "From your Hubby 💞💋😘" আগে থেকেই লেখা আছে।</small>
+<textarea id="lt" aria-label="চিঠি" placeholder="মনের কথাগুলো এখানে লেখো"></textarea>
+<h2>ফুলের ভেতরের কথা</h2>
+<div id="nl" style="display:grid;gap:8px"></div>
+</div><div id="bar"><div id="msg" role="status"></div><div class="row"><button class="pri" id="save">সেভ করো</button></div></div></div>
+<div id="lb" hidden role="dialog" aria-label="ছবি"></div>
+</div>
+<script type="application/json" id="data">{"photos":[],"letter":"Alhamdulillah, 2026 yr sob kichu miliye amra ekshathei par kore new arekta year a pa fellam. Allahr kache shukriya.\n\n2023 er November e tmr sathe amr first porichoy. Shei theke aksathe poth chila and dekhte dekhte 23 par korlam, 24 puro ta par korlam, 25 puro ta par korlam. Aaj 26 shesh, 27 shuru.\n\nEi 27 er prothom dine nijer kache amr onekgulo promise ache. InshaAllah, 27 e ami aro better howar cheshta korbo. I promise. Tumi amk jevabe chao, jotota moner moto chao, nijeke shei bhabe gorar shorboccho cheshta korbo, inshaAllah. Ar nijer jeno kichu bhalo obbhash toiri korte pari, shei dikeo focus dibo.\n\nValobasha to obosshoi aro barbe. Dua kori, 27 eo bhorpur hashi, khela, binodon, valobasha, sriti, ghuraghuri, jhogra, maramari, shob hobe.\n\nDin sheshe inshaAllah, 27 er 31 December jokhon ashbe, dua kori shei rat tao jeno thik ajker motoi hoy. Ar totodine Allah jodi amader biye koraye dey, tahole to Alhamdulillah! Ei 2027 bochorer 31 December tao amra inshaAllah ekshathei par korbo.\nAr amr shesh nishshash porjonto jotogula bochor par korbo, shob jeno tmr shathei aksathe hat dhore par hoy, shei dua kori.\n\nI love you babe\nHappy New Year my moon light","notes":["তোমার হাসিটা আমার সবচেয়ে প্রিয় দৃশ্য।","তুমি পাশে থাকলে সাধারণ দিনও সুন্দর লাগে।","আমার সব গল্পে তুমি আছ।","নতুন বছরেও তোমার হাতটাই ধরে রাখব।","ভালোবাসি, রাইসু।"]}</script>
+<script id="code">{
+const $=i=>document.getElementById(i),APP=$('app').outerHTML,app=$('app');
+const HEAD=[...document.querySelectorAll('[data-k]')].map(e=>e.outerHTML).join('\n');
+const D=JSON.parse($('data').textContent),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let artifact=null,owner=false,dirty=false;
+
+/* ---- flowers, each drawn around 0,0 with a radius of about 50 ---- */
+const ring=(n,f,o=0)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${o+i*360/n})">${f(i)}</g>`).join('');
+const pet=(l,w,c)=>`<path d="M0 0C${-w} ${-l*.35} ${-w} ${-l} 0 ${-l}C${w} ${-l} ${w} ${-l*.35} 0 0Z" fill="${c}"/>`;
+const floret=(x,y,c,d,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><g fill="${c}"><circle cx="-6" cy="-6" r="7.4"/><circle cx="6" cy="6" r="7.4"/></g><g fill="${d}"><circle cx="6" cy="-6" r="7.4"/><circle cx="-6" cy="6" r="7.4"/></g><circle r="2.4" fill="#fffbe0"/></g>`;
+const hyd=()=>{let s='<circle r="43" fill="#6fb2de"/>';const c=[['#a9dcf7','#93cdf0'],['#bfe6fa','#a6d8f4'],['#c9c8f4','#b5b6ec'],['#8fcaf0','#7dbde8']];
+ [[16,40],[11,26],[5,12],[1,0]].forEach(([n,r],k)=>{for(let i=0;i<n;i++){const a=i/n*6.283+k*.5,q=c[(i*3+k)%4];s+=floret((Math.cos(a)*r).toFixed(1),(Math.sin(a)*r).toFixed(1),q[0],q[1],i*37%90)}});return s};
+const peony=(a,b,c,d)=>ring(9,()=>pet(50,21,a))+ring(9,()=>pet(42,18,b),20)+ring(8,()=>pet(32,14,c),5)+ring(7,()=>pet(22,10,b),18)+ring(6,()=>pet(13,7,d),0)+'<circle r="3.5" fill="#ffe08a"/>';
+const rose=(a,b,c,d)=>ring(5,()=>`<ellipse cy="-25" rx="27" ry="24" fill="${a}"/>`)+ring(5,()=>`<ellipse cy="-18" rx="22" ry="19" fill="${b}"/>`,36)+ring(4,()=>`<ellipse cy="-10" rx="17" ry="15" fill="${a}"/>`,12)+`<circle r="17" fill="${c}"/><path d="M-13 3C-13-14 12-15 12 0C12 12-7 12-7 1C-7-7 6-7 6 0C6 5-2 5-2 1" fill="none" stroke="${d}" stroke-width="3.2" stroke-linecap="round"/><path d="M-30 16C-18 34 18 34 30 16M-34-10C-26-30-8-34 0-33" fill="none" stroke="${d}" stroke-width="2.5" opacity=".45" stroke-linecap="round"/>`;
+const F={hyd:hyd(),pe:peony('#fbb9cb','#fdd0db','#f79db7','#ee7f9f'),pc:peony('#ffd0b0','#ffe0c9','#ffbd97','#f9a57e'),ro:rose('#f58ba8','#f9a6bc','#ec6f92','#c94a72'),lr:rose('#cdb9f0','#dccdf6','#b9a0e6','#8f74c6'),
+da:ring(14,()=>pet(48,8,'#fff'))+ring(14,()=>pet(42,6,'#eef6ff'),13)+'<circle r="14" fill="#ffd25e"/><circle r="9" cx="-2" cy="-2" fill="#ffe08a"/>',
+fo:ring(5,()=>'<circle cy="-25" r="22" fill="#9fd6f6"/><path d="M0-10V-32" stroke="#74b9e4" stroke-width="3" stroke-linecap="round"/>')+'<circle r="11" fill="#fff"/><circle r="7.5" fill="#ffd25e"/>'};
+const defs=document.createElement('div');defs.innerHTML='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+Object.entries(F).map(([k,v])=>`<g id="f-${k}">${v}</g>`).join('')+'</defs></svg>';document.body.append(defs);
+const fl=(k,x,y,s,r=0)=>`<use href="#f-${k}" transform="translate(${x} ${y}) scale(${s}) rotate(${r})"/>`;
+const leaf=(x,y,r,s,c)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 0C-16-16-14-42 0-58C14-42 16-16 0 0Z" fill="${c}"/>`;
+
+/* ---- garden ---- */
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function garden(){seed=7;const W=innerWidth;
+ const plant=(el,rows)=>{const H=el.clientHeight;let s='';for(const [gap,h,sz,stem,kinds] of rows){const n=Math.ceil(W/gap)+1;for(let i=0;i<n;i++){const x=(i*gap+(rnd()-.5)*gap*.5).toFixed(0),y=(H*(1-h)+(rnd()-.5)*H*.2).toFixed(0),b=((rnd()-.5)*26).toFixed(0),k=kinds[Math.floor(rnd()*kinds.length)],z=(sz*(.8+rnd()*.4)).toFixed(2);
+  s+=`<g class="sway" style="animation-delay:${(-rnd()*5).toFixed(1)}s"><path d="M${x} ${H+10}Q${+x+ +b} ${(H+ +y)/2} ${x} ${y}" stroke="${stem}" stroke-width="${(sz*7).toFixed(1)}" fill="none"/>${leaf(x,H-(H-y)*.3,-48,sz*1.2,stem)}${leaf(x,H-(H-y)*.18,46,sz*1.3,stem)}<g transform="translate(${x} ${y}) scale(${z})"><g class="head" style="animation-delay:${(.5+rnd()*2.6).toFixed(2)}s"><use href="#f-${k}"/></g></g></g>`}}
+  el.innerHTML=s};
+ plant($('gb'),[[58,.74,.42,'#a9d6b4',['hyd','pc','da','lr','fo']],[70,.5,.62,'#8cc79c',['pe','hyd','da','ro','hyd']]]);
+ plant($('gf'),[[62,.62,.62,'#73b787',['fo','ro','hyd','da','pc']],[52,.26,.55,'#5fa876',['da','fo','pe','fo','lr']]])}
+garden();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;garden()}});
+$('ecf').innerHTML=fl('hyd',200,80,.7)+fl('pe',140,92,.6)+fl('pc',260,92,.6)+fl('da',96,108,.4)+fl('fo',304,108,.4);
+
+/* ---- bouquet: paper tip at 0,0, flowers above ---- */
+const wrapB='<path d="M-92-150L-16-6Q0 6 16-6L92-150Q0-196-92-150Z" fill="#dff2fc"/><path d="M-92-150L-16-6Q0 6 6 0L-20-168Z" fill="#c2e5f7"/>';
+const wrapF='<path d="M-80-128L-14-8Q0 6 14-8L80-128Q42-98 0-108Q-42-98-80-128Z" fill="#a9daf4"/><path d="M0-108Q42-98 80-128L14-8Q6 0 0 0Z" fill="#92cdee"/><path d="M-30-46Q0-34 30-46L25-34Q0-24-25-34Z" fill="#e0668c"/><path d="M0-38C-34-66-40-28 0-38C34-66 40-28 0-38L-16-2M0-38L16-2" fill="#f08cab" stroke="#e0668c" stroke-width="4" stroke-linejoin="round"/>';
+const lv=[[-70,-140,-50],[70,-140,50],[-34,-190,-16],[34,-190,16],[0,-200,0]].map(([x,y,r])=>leaf(x,y+20,r,1.1,'#83c295')).join('');
+const small=wrapB+lv+fl('hyd',0,-196,.74)+fl('ro',-52,-172,.66)+fl('pc',54,-172,.68)+fl('da',-84,-140,.5)+fl('fo',86,-138,.5)+fl('pe',-22,-136,.7)+fl('hyd',32,-130,.6)+wrapF;
+const big=[['pe',0,-138,1],['hyd',-60,-186,.95],['pc',62,-184,.95],['ro',0,-232,.9],['fo',0,-186,.62]];
+$('bs').innerHTML='<g transform="translate(200 462) scale(1.55)">'+wrapB+lv+fl('da',-90,-142,.5)+fl('da',92,-142,.5)+fl('lr',-46,-128,.5)+fl('lr',48,-126,.5)+big.map(([k,x,y,s],i)=>`<g class="fb" role="button" tabindex="0" aria-label="ফুল ${i+1}" data-i="${i}" transform="translate(${x} ${y}) scale(${s})"><circle r="52" fill="#fff0"/><g class="w" style="animation-delay:${i*.3}s"><use href="#f-${k}"/></g></g>`).join('')+wrapF+'</g>';
+const seen=new Set();
+const tapF=g=>{const i=+g.dataset.i;g.classList.add('done');seen.add(i);const p=document.createElement('p');p.textContent=D.notes[i]||'';$('say').replaceChildren(p);burst(innerWidth/2,innerHeight*.5,14,true);if(seen.size>4)nextOn(700)};
+$('bs').onclick=e=>{const g=e.target.closest('.fb');g&&tapF(g)};
+$('bs').onkeydown=e=>{const g=e.target.closest('.fb');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tapF(g)}};
+
+/* ---- হিশাম: olive jacket, trimmed beard, checked trousers ---- */
+const face=`<circle cx="-43" cy="2" r="10" fill="#b97f56"/><circle cx="43" cy="2" r="10" fill="#b97f56"/>
+<path d="M-42-20C-45 30-27 53 0 55C27 53 45 30 42-20C40-56-40-56-42-20Z" fill="#cc9468"/>
+<path d="M-43-6C-46 36-27 58 0 60C27 58 46 36 43-6C40 6 39 15 32 22C24 15 12 12 0 15C-12 12-24 15-32 22C-39 15-40 6-43-6Z" fill="#33251f"/>
+<path d="M-17 25Q0 20 17 25Q13 42 0 42Q-13 42-17 25Z" fill="#8d3b3f"/><path d="M-14.500 25.500Q0 22 14.500 25.500Q12 32 0 32Q-12 32-14.500 25.500Z" fill="#fff"/>
+<ellipse cx="-27" cy="9" rx="8" ry="5" fill="#e98a7c" opacity=".55"/><ellipse cx="27" cy="9" rx="8" ry="5" fill="#e98a7c" opacity=".55"/>
+<path d="M-4 5Q0 11 5 5" fill="none" stroke="#a86d45" stroke-width="3" stroke-linecap="round"/>
+<g class="eye"><ellipse cx="-17" cy="-8" rx="6" ry="7.500" fill="#241815"/><circle cx="-15" cy="-11" r="2.300" fill="#fff"/><ellipse cx="17" cy="-8" rx="6" ry="7.500" fill="#241815"/><circle cx="19" cy="-11" r="2.300" fill="#fff"/></g>
+<path d="M-27-20Q-18-28-8-21M27-20Q18-28 8-21" fill="none" stroke="#1f1614" stroke-width="5.500" stroke-linecap="round"/>
+<path d="M-44-4C-52-40-42-64-22-68C-10-80 30-80 40-62C52-50 48-22 44-4C42-18 41-28 35-37C18-32-6-34-26-42C-36-32-41-20-44-4Z" fill="#1d1614"/><path d="M-24-56C-8-66 14-68 30-58" fill="none" stroke="#4a3a35" stroke-width="4" stroke-linecap="round"/>`;
+const chk='<defs><pattern id="ck" width="13" height="13" patternUnits="userSpaceOnUse"><rect width="13" height="13" fill="#454057"/><path d="M0 .5H13M.5 0V13" stroke="#6b6582" stroke-width="1.200"/></pattern></defs>';
+const L=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const coat=`<path d="M112 176Q150 158 190 176Q204 196 202 312Q152 326 100 312Q98 196 112 176Z" fill="#7d8f72"/><path d="M160 166Q196 172 200 206Q206 260 202 312Q182 319 160 319Z" fill="#6d7f63"/>${L('M155 172V318','#58684f',3)}<path d="M126 152H176V174Q151 186 126 174Z" fill="#8b9d7f"/>${L('M151 156V178','#58684f',3)}${L('M172 214H190','#4b5a43',4)}`;
+const tag='<g transform="translate(262 92)"><rect x="-46" y="-19" width="92" height="38" rx="19" fill="#fff"/><text text-anchor="middle" y="8" font-size="25" fill="#2b7db0" font-family="Galada,Atma,cursive">হিশাম</text></g>';
+const sv=(id,b)=>`<svg id="${id}" viewBox="0 0 320 440">${b}</svg>`;
+$('man').innerHTML=sv('stand',`${chk}<g class="leg">${L('M132 306V398','url(#ck)',42)}<path d="M112 412Q112 398 134 398Q164 402 164 420H112Z" fill="#fff"/></g><g class="leg b">${L('M170 306L170.100 398','url(#ck)',42)}<path d="M150 412Q150 398 172 398Q202 402 202 420H150Z" fill="#fff"/></g><g class="bob">${coat}<g transform="translate(150 96) scale(1.18)">${face}</g><g transform="translate(212 292) scale(.72) rotate(8)">${small}</g>${L('M112 200Q104 268 190 262','#74866a',34)}${L('M190 200Q214 236 206 256','#7d8f72',32)}<circle cx="206" cy="264" r="15" fill="#cc9468"/></g>`)
++sv('kneel',`<g transform="translate(-28 0)">${L('M128 312L112 398H46','#38344a',44)}<path d="M22 384H48V420H28Q14 404 22 384Z" fill="#e8eef2"/>${L('M166 312L238 322L240 392','url(#ck)',44)}<path d="M218 402Q220 392 242 394Q280 398 280 420H218Z" fill="#fff"/>${coat}<g transform="translate(152 96) scale(1.18) rotate(4)">${face}</g>${L('M114 204Q120 270 206 264','#74866a',34)}<g id="give"><g transform="translate(262 296) rotate(16) scale(.84)">${small}</g>${L('M190 202Q206 254 246 262','#8b9d7f',32)}<circle cx="252" cy="264" r="16" fill="#cc9468"/></g></g>${tag}`);
+
+/* ---- petals, stars, fireworks ---- */
+const cv=$('cv'),cx=cv.getContext('2d');let P=[],B=[],S=[];
+const PC=['#f9b3c6','#a5d9f5','#ffd3b8','#d5c6f3','#ffffff'],FC=['#ffffff','#c9ecff','#ffc3d5','#ffe6a8','#e3d6ff'];
+const size=()=>{const r=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*r;cv.height=innerHeight*r;cx.setTransform(r,0,0,r,0,0);S=Array.from({length:70},()=>[Math.random()*innerWidth,Math.random()*innerHeight*.75,Math.random()*1.6+.6,Math.random()*6])};size();addEventListener('resize',size);
+const mk=y=>({x:Math.random()*innerWidth,y,v:.5+Math.random()*.9,s:5+Math.random()*6,a:Math.random()*6,w:Math.random()*6,c:PC[Math.random()*5|0]});
+P=Array.from({length:20},()=>mk(Math.random()*innerHeight));
+function burst(x,y,n=46,petal=false){if(calm)return;const c=FC[Math.random()*5|0];for(let i=0;i<n;i++){const a=i/n*6.283,q=(petal?2.4:3.1)*(.5+Math.random()*.6);B.push({x,y,vx:Math.cos(a)*q,vy:Math.sin(a)*q,l:1,c:petal?PC[i%4]:Math.random()<.3?'#fff':c,petal,a})}}
+const petal=(x,y,s,a,c)=>{cx.save();cx.translate(x,y);cx.rotate(a);cx.fillStyle=c;cx.beginPath();cx.moveTo(0,-s);cx.bezierCurveTo(s,-s*.6,s*.7,s*.8,0,s);cx.bezierCurveTo(-s*.7,s*.8,-s,-s*.6,0,-s);cx.fill();cx.restore()};
+let last=0,ff=0,sc='env';
+function tick(t){const dt=Math.min((t-last)/16.7,3);last=t;cx.clearRect(0,0,innerWidth,innerHeight);
+ if(sc==='night')for(const s of S){cx.globalAlpha=.45+.45*Math.sin(t/700+s[3]);cx.fillStyle='#fff';cx.beginPath();cx.arc(s[0],s[1],s[2],0,7);cx.fill()}
+ cx.globalAlpha=.9;const n=sc==='fin'?60:20;while(P.length<n)P.push(mk(-20-Math.random()*300));
+ if(!['let','night'].includes(sc))for(const p of P){p.y+=p.v*dt*1.3;p.a+=.012*dt;p.x+=Math.sin(t/900+p.w)*.6*dt;if(p.y>innerHeight+20){if(P.length>n){p.dead=1}else Object.assign(p,mk(-20))}petal(p.x,p.y,p.s,p.a+p.w,p.c)}
+ P=P.filter(p=>!p.dead);
+ if((sc==='night'||sc==='fin')&&(ff-=dt)<0){ff=sc==='night'?42:95;burst(innerWidth*(.12+Math.random()*.76),innerHeight*(.08+Math.random()*.32))}
+ for(const b of B){b.x+=b.vx*dt;b.y+=b.vy*dt;b.vx*=.98;b.vy=b.vy*.98+.028*dt;b.l-=.014*dt;cx.globalAlpha=Math.max(b.l,0);if(b.petal)petal(b.x,b.y,7,b.a+b.l*5,b.c);else{cx.fillStyle=b.c;cx.beginPath();cx.arc(b.x,b.y,2.3,0,7);cx.fill()}}
+ B=B.filter(b=>b.l>0);cx.globalAlpha=1;requestAnimationFrame(tick)}
+if(!calm)requestAnimationFrame(tick);
+
+/* ---- music box ---- */
+let ac,timer,at=0,step=0,on=false;
+const mel=[76,0,79,84,0,83,79,0,76,74,0,0,72,0,76,81,0,79,76,0,72,74,0,0,69,0,72,77,0,76,72,0,69,72,0,0,71,0,74,79,0,77,74,76,74,72,0,0],bass=[48,55,64,45,52,60,41,48,57,43,50,59];
+const ping=(m,t,g,l)=>[[1,g],[3,g*.18]].forEach(([k,v])=>{const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=440*2**((m-69)/12)*k;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v,t+.008);a.gain.exponentialRampToValueAtTime(.0004,t+l);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+l)});
+function music(v){on=v;$('mus').textContent=v?'সুর থামাও':'সুর চালাও';$('mus').setAttribute('aria-pressed',v);clearInterval(timer);if(!v){ac?.suspend();return}
+ try{ac??=new (self.AudioContext||self.webkitAudioContext)();ac.resume();at=Math.max(at,ac.currentTime+.1);timer=setInterval(()=>{while(at<ac.currentTime+.5){const m=mel[step%48];if(m)ping(m,at,.11,1.7);if(step%2===0)ping(bass[Math.floor(step%48/12)*3+(step/2)%3],at,.05,1.5);at+=.27;step++}},120)}catch(e){on=false;$('mus').hidden=true}}
+$('mus').onclick=()=>music(!on);
+document.addEventListener('visibilitychange',()=>{if(ac&&on)document.hidden?ac.suspend():ac.resume()});
+
+/* ---- scenes ---- */
+const order=['env','night','gar','him','boq','pho','let','fin'];
+const lab={night:'ভোর দেখো',gar:'কে যেন আসছে',him:'ফুলগুলো নাও',boq:'তারপর',pho:'চিঠিটা পড়ো',let:'শেষ পাতা',fin:'আবার দেখো'};
+let tm=[],nt;const later=(f,ms)=>tm.push(setTimeout(f,ms));
+const nextOn=ms=>{clearTimeout(nt);nt=setTimeout(()=>$('next').classList.remove('off'),ms)};
+const has=k=>k==='pho'?D.photos.length||owner:k==='let'?D.letter.trim()||owner:true;
+function go(k){tm.forEach(clearTimeout);tm=[];clearTimeout(nt);sc=k;app.dataset.s=k;$('next').classList.add('off');
+ document.querySelectorAll('.sc').forEach(e=>e.classList.toggle('on',e.id===k));$('man').classList.remove('k');
+ if(k==='env'||k==='night')delete app.dataset.g;else app.dataset.g=1;
+ if(lab[k]){const nx=order.slice(order.indexOf(k)+1).find(has);$('next').textContent=k==='boq'?(nx==='pho'?'আমাদের ছবি দেখো':nx==='let'?'চিঠিটা পড়ো':'শেষ পাতা'):k==='pho'&&nx!=='let'?'শেষ পাতা':lab[k]}
+ if(k==='env'){$('eb').classList.remove('open');$('yr').classList.remove('go')}
+ if(k==='night'){later(()=>{$('yr').classList.add('go');for(let i=0;i<4;i++)burst(innerWidth*(.15+i*.23),innerHeight*(.14+i%2*.1))},2200);nextOn(4800)}
+ if(k==='gar')nextOn(4200);
+ if(k==='him'){later(()=>{$('man').classList.add('k');burst(innerWidth*.6,innerHeight*.5,18,true)},calm?0:3600);nextOn(calm?300:5200)}
+ if(k==='boq'){seen.clear();$('say').replaceChildren();document.querySelectorAll('.fb').forEach(e=>e.classList.remove('done'));nextOn(14000)}
+ if(k==='pho')show()
+ if(k==='let'){letter();nextOn(2500)}
+ if(k==='fin')nextOn(5000)}
+$('next').onclick=()=>{const i=order.indexOf(sc);go(sc==='fin'?'env':order.slice(i+1).find(has))};
+$('eb').onclick=()=>{if($('eb').classList.contains('open'))return;$('eb').classList.add('open');music(true);burst(innerWidth/2,innerHeight*.55,26,true);later(()=>go('night'),calm?200:2300)};
+
+const TH=new WeakMap();let tq=Promise.resolve();
+const thumb=d=>{if(!TH.has(d))TH.set(d,tq=tq.then(()=>new Promise(ok=>{const m=new Image();m.onload=()=>{const c=document.createElement('canvas'),z=Math.min(m.naturalWidth,m.naturalHeight);c.width=c.height=220;c.getContext('2d').drawImage(m,(m.naturalWidth-z)/2,(m.naturalHeight-z)*.3,z,z,0,0,220,220);c.toBlob(x=>ok(x?URL.createObjectURL(x):d.src),'image/jpeg',.82)};m.onerror=()=>ok(d.src);m.src=d.src})));return TH.get(d)};
+const wait=ms=>new Promise(k=>later(k,ms));let run=0;
+const heroes=()=>{const s=D.photos.filter(d=>d.star);if(s.length)return s.slice(0,10);const n=Math.min(10,D.photos.length);return Array.from({length:n},(_,i)=>D.photos[Math.floor(i*D.photos.length/n)])};
+function card(d,i){const st=$('st'),c=document.createElement('div'),f=document.createElement('div'),m=new Image();c.className='ph a'+i%6;c.style.setProperty('--r',[-2,3,-3,4,-4,2][i%6]+'deg');f.className='fr';m.alt=d.cap||'আমাদের ছবি';m.src=d.src;f.append(m);c.append(f);if(d.cap){const p=document.createElement('p');p.textContent=d.cap;c.append(p)}
+ const all=[...st.children];all.forEach(e=>e.classList.add('old'));if(all.length>2){all[0].classList.add('gone');later(()=>all[0].remove(),1000)}st.append(c);burst(innerWidth/2,innerHeight*.5,10,true)}
+async function show(){const me=++run,st=$('st'),N=D.photos.length,big=N>=12,ok=()=>me===run&&sc==='pho';st.replaceChildren();st.onclick=null;$('pht').textContent='আমাদের মুহূর্তগুলো';
+ if(!N){const p=document.createElement('p');p.className='sub';p.style.margin='16vh auto';p.textContent='তোমাদের ছবি এখানে আসবে। "সাজাও" চেপে ছবি বেছে দাও।';st.append(p);nextOn(1000);return}
+ if(!big)nextOn(Math.min(N*4200,9000)+1200);
+ const H=big?heroes():D.photos;
+ if(!(big&&calm))for(let i=0;big?i<H.length:true;i++){card(H[i%H.length],i);if(N===1)return;await Promise.race([wait(big?2100:4200),new Promise(k=>st.onclick=k)]);if(!ok())return}
+ st.onclick=null;const W=st.clientWidth,Y=st.clientHeight,rest=D.photos.filter(d=>!H.includes(d));
+ if(!calm&&rest.length>=10){$('pht').textContent='আরও কত স্মৃতি';[...st.children].forEach(e=>e.classList.add('gone'));
+  const R=Math.min(rest.length>40?5:3,Math.max(2,Math.floor(Y/84))),h=Math.min(Y/R,190),T=await Promise.all(rest.map(thumb));if(!ok())return;st.replaceChildren();
+  const ms=Math.max(7000,Math.min(15000,rest.length*150));
+  for(let k=0;k<R;k++){const e=document.createElement('div');e.className='rw';e.style.top=(Y-h*R)/2+k*h+'px';T.forEach((u,i)=>{if(i%R===k){const m=new Image(h-8,h-8);m.src=u;m.alt='';e.append(m)}});st.append(e);
+   const w=e.scrollWidth,a=`translateX(${W+30}px)`,b=`translateX(${-w-30}px)`;e.animate({transform:k%2?[b,a]:[a,b]},{duration:ms,fill:'both',easing:'linear'})}
+  await wait(ms);if(!ok())return}
+ $('pht').textContent='সব মিলে আমাদের গল্প';const T=await Promise.all(D.photos.map(thumb));if(!ok())return;st.replaceChildren();
+ let P=[],c=.6;while(P.length<N){c-=.003;P=[];const m=Math.ceil(1.3/c);for(let j=-m;j<=m;j++)for(let i=-m;i<m;i++){const x=(i+.5)*c,y=-j*c;if(x*x+(y-.72*Math.sqrt(Math.abs(x)))**2<=1)P.push([x,y])}}
+ const z=Math.min(W/2.12,Y/2.5,280),e=document.createElement('div');e.id='hrt';e.setAttribute('role','button');e.tabIndex=0;e.setAttribute('aria-label','ছবিগুলো বড় করে দেখো');
+ P.forEach(([x,y],i)=>{const m=new Image(),q=c*z-1.5,X=W/2+x*z-q/2,V=Y/2-(y-.18)*z-q/2;m.src=T[i%N];m.alt='';m.style.cssText=`left:${X}px;top:${V}px;width:${q}px;height:${q}px`;e.append(m);
+  if(!calm){const a=Math.random()*6.283;m.animate({transform:[`translate(${Math.cos(a)*W}px,${Math.sin(a)*Y}px) scale(3) rotate(${a*50}deg)`,'none'],opacity:[0,1]},{duration:1300,delay:i*(3200/P.length),fill:'backwards',easing:'cubic-bezier(.2,.8,.3,1)'})}});
+ st.append(e);e.onclick=v=>{const b=st.getBoundingClientRect(),x=(v.clientX-b.left-W/2)/z,y=.18-(v.clientY-b.top-Y/2)/z;let k=0,g=9;P.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<g){g=d;k=i}});if(g<.3)box(k%N)};e.onkeydown=v=>{if(v.key==='Enter')box(0)};
+ await wait(calm?0:4700);if(!ok())return;e.classList.add('b');for(let i=0;i<3;i++)burst(innerWidth*(.2+i*.3),innerHeight*.35,24,true);$('pht').textContent='যেকোনো ছবিতে চাপ দাও';nextOn(1500)}
+function box(i,ed){const l=$('lb'),N=D.photos.length;if(!N){l.hidden=true;return}i=(i+N)%N;const d=D.photos[i],m=new Image(),q=document.createElement('div');q.className='row';m.src=d.src;m.alt=d.cap||'আমাদের ছবি';
+ const bt=(t,f,c='sec')=>{const b=document.createElement('button');b.className=c;b.textContent=t;b.onclick=f;q.append(b)};let cap;
+ if(ed){cap=document.createElement('input');cap.type='text';cap.id='cap';cap.value=d.cap||'';cap.placeholder='ক্যাপশন (না দিলেও চলবে)';cap.setAttribute('aria-label','ক্যাপশন');cap.oninput=()=>{d.cap=cap.value;touch()};
+  bt(d.star?'বড় করে দেখাবে ✓':'বড় করে দেখাও',()=>{if(!d.star&&D.photos.filter(x=>x.star).length>=10){msg('১০টা বাছা হয়ে গেছে');return}d.star=!d.star;touch();list();box(i,1)},d.star?'pri':'sec');bt('বাদ দাও',()=>{D.photos.splice(i,1);touch();list();box(i,1)})}
+ else{cap=document.createElement('p');cap.textContent=d.cap||''}
+ bt('আগেরটা',()=>box(i-1,ed));bt('পরেরটা',()=>box(i+1,ed));bt('বন্ধ করো',()=>l.hidden=true);
+ l.replaceChildren(m,cap,q);l.hidden=false;l.onclick=v=>{if(v.target===l)l.hidden=true}}
+function letter(){const t=$('txt');t.replaceChildren();$('pap').scrollTop=0;let n=0;for(const w of (D.letter.trim()||'তোমার চিঠি এখানে আসবে। "সাজাও" চেপে লিখে ফেলো।').split(/(\s+)/)){if(/^\s*$/.test(w)){t.append(w);continue}const s=document.createElement('span');s.textContent=w;s.style.animationDelay=Math.min(.6+n++*.13,40)+'s';t.append(s)}}
+
+/* ---- editor ---- */
+const DK='raisu-letter-draft',ls={get(){try{return localStorage.getItem(DK)}catch(e){return null}},set(v){try{v===null?localStorage.removeItem(DK):localStorage.setItem(DK,v)}catch(e){}}};
+const msg=t=>$('msg').textContent=t,touch=()=>{dirty=true;msg('সেভ করা বাকি আছে')};
+function list(){$('pl').replaceChildren(...D.photos.map((d,i)=>{const b=document.createElement('button'),m=new Image();b.className=d.star?'s':'';b.setAttribute('aria-label','ছবি '+(i+1));m.alt='';thumb(d).then(u=>m.src=u);b.append(m);b.onclick=()=>box(i,1);return b}))}
+function openEd(){$('lt').value=D.letter;$('nl').replaceChildren(...D.notes.map((n,i)=>{const c=document.createElement('input');c.type='text';c.id='note'+i;c.value=n;c.setAttribute('aria-label','ফুল '+(i+1));c.oninput=()=>{D.notes[i]=c.value;touch()};return c}));list();$('ed').hidden=false}
+$('edit').onclick=openEd;$('prev').onclick=()=>{$('ed').hidden=true;go('env')};
+$('lt').oninput=()=>{D.letter=$('lt').value;ls.set(D.letter);touch()};
+const CAP=92000,MAX=120;
+const load=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),m=new Image();m.onload=()=>{let out='';for(const side of [860,720,600]){const k=Math.min(1,side/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(m.naturalWidth*k);c.height=Math.round(m.naturalHeight*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(m,0,0,c.width,c.height);for(const q of [.8,.7,.6]){out=c.toDataURL('image/jpeg',q);if(out.length<=CAP)break}c.width=0;if(out.length<=CAP)break}URL.revokeObjectURL(u);ok(out)};m.onerror=()=>{URL.revokeObjectURL(u);no()};m.src=u});
+/* reads one photo at a time out of the zip, so a big file does not fill the phone's memory */
+async function unzip(f){const rd=async(a,b)=>new DataView(await f.slice(a,b).arrayBuffer()),o=Math.max(0,f.size-66000),t=await rd(o,f.size);let e=t.byteLength-22;while(e>=0&&t.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw 0;
+ const n=t.getUint16(e+10,true),sz=t.getUint32(e+12,true),at=t.getUint32(e+16,true),v=await rd(at,at+sz),out=[];let p=0;
+ for(let i=0;i<n&&p+46<=v.byteLength;i++){const u=x=>v.getUint16(p+x,true),w=x=>v.getUint32(p+x,true),nl=u(28),name=new TextDecoder().decode(new Uint8Array(v.buffer,p+46,nl)),mt=u(10),cs=w(20),lo=w(42),day=w(12);p+=46+nl+u(30)+u(32);
+  if(!/\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(name)||/(^|\/)(\.|__MACOSX)/.test(name))continue;
+  out.push({lastModified:day,get:async()=>{const h=await rd(lo,lo+30),s=lo+30+h.getUint16(26,true)+h.getUint16(28,true),b=f.slice(s,s+cs);return mt===8?new Response(b.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob():b}})}
+ return out}
+let busy=false;
+async function take(fs){if(busy)return;busy=true;$('save').disabled=true;fs.sort((a,b)=>a.lastModified-b.lastModified);let bad=0,over=0,n=0;for(const f of fs){n++;if(D.photos.length>=MAX){over++;continue}msg(`ছবি তৈরি হচ্ছে ${n}/${fs.length}, পেজটা খোলা রাখো`);try{D.photos.push({src:await load(f.get?await f.get():f),cap:''})}catch(x){bad++}}
+ busy=false;$('save').disabled=false;list();if(fs.length>bad+over)dirty=true;msg(`${fs.length-bad-over}টা ছবি এসেছে, এবার "সেভ করো" চাপো।`+(bad?` ${bad}টা খোলা যায়নি।`:'')+(over?` ${over}টা বাদ গেছে, সর্বোচ্চ ${MAX}টা রাখা যায়।`:''))}
+$('file').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)take(fs)};
+$('zip').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;msg('জিপ খোলা হচ্ছে...');try{const l=await unzip(f);if(!l.length)return msg('এই জিপে কোনো ছবি পেলাম না।');await take(l)}catch(x){msg('জিপটা খোলা গেল না। গ্যালারি থেকে ছবিগুলো বেছে দাও।')}};
+const page=()=>'<!DOCTYPE html>\n<html lang="bn"><head><meta charset="utf-8">\n'+HEAD+'\n</head><body>\n'+APP+'\n<script type="application/json" id="data">'+JSON.stringify(D).replace(/</g,'\\u003c')+'<\/script>\n<script id="code">'+$('code').textContent+'<\/script>\n</body></html>';
+$('save').onclick=async()=>{const h=page();if(h.length>15e6)return msg('ছবি অনেক বেশি হয়ে গেছে, কয়েকটা বাদ দাও।');$('save').disabled=true;msg('সেভ হচ্ছে...');try{await artifact.publish(h);dirty=false;ls.set(null);msg(window.claude?.use?'সেভ হয়েছে':'index.html নামানো হয়েছে')}catch(e){msg('সেভ হলো না ('+(e?.code||e?.message||'অজানা সমস্যা')+')। আবার চেষ্টা করো।')}$('save').disabled=false};
+$('hint').textContent='খামটা ছুঁয়ে দেখো';D.photos.forEach(thumb);go('env');
+(async()=>{const c=window.claude;if(!c?.use){if(location.hash!=='#sajao')return;
+ artifact={publish:async h=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download='index.html';document.body.append(a);a.click();a.remove()}};owner=true;$('edit').hidden=false;$('save').textContent='ফাইল নামাও';openEd();return}const [a,u]=await Promise.all([c.use('artifact'),c.use('user')]);if(!a||!((await u?.canEdit())??false))return;artifact=a;owner=true;$('edit').hidden=false;$('sh').append(document.createElement('claude-share'));
+ const d=ls.get();if(d!==null){if(d===D.letter)ls.set(null);else{D.letter=d;dirty=true;msg('আগের না-সেভ করা চিঠিটা ফিরিয়ে আনা হয়েছে')}}})().catch(()=>{});
+}</script>
+</body></html>
